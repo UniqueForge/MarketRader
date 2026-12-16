@@ -40,7 +40,7 @@ SELECT SellerProfileId, UserId, DisplayName, ContactPhone, Area, CreatedAt FROM 
         }
 
         //create a new seller profile
-        public async Task<int> CreatedAsync(SellerProfile profile)
+        public async Task<int> CreateAsync(SellerProfile profile)
         {
             const string sql = @"
 INSERT INTO dbo.SellerProfiles (UserId, DisplayName, ContactPhone, Area) OUTPUT INSERTED.SellerProfileId, INSERTED.CreatedAt
@@ -70,7 +70,7 @@ VALUES (@UserId, @DisplayName, @ContactPhone, @Area);";
             const string sql = @"
 UPDATE dbo.SellerProfiles SET
 DisplayName = @DisplayName,
-ContactPhone = @ContactPhon,
+ContactPhone = @ContactPhone,
 Area = @Area
 WHERE UserId = @UserId;";
             await using var connection = _connectionFactory.CreateConnection();
@@ -79,7 +79,7 @@ WHERE UserId = @UserId;";
             command.Parameters.Add("@DisplayName", System.Data.SqlDbType.NVarChar, 100).Value = profile.DisplayName;
 
             command.Parameters.Add("@ContactPhone", System.Data.SqlDbType.NVarChar, 20).Value = (object?)profile.ContactPhone ?? DBNull.Value;
-            command.Parameters.Add(@"Area", System.Data.SqlDbType.NVarChar, 150).Value = (object?)profile.Area ?? DBNull.Value;
+            command.Parameters.Add("@Area", System.Data.SqlDbType.NVarChar, 150).Value = (object?)profile.Area ?? DBNull.Value;
             await connection.OpenAsync();
             int rowsAffected = await command.ExecuteNonQueryAsync();
             return rowsAffected > 0;
