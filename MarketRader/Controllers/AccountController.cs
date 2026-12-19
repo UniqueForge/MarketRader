@@ -192,7 +192,7 @@ VALUES
             string userRole;
             if (user.IsAdmin)
             {
-                userRole = "Administratior";
+                userRole = "Administrator";
             }
             else
             {
@@ -233,7 +233,16 @@ WHERE UserId = @UserId;";
             {
                 return Redirect(returnUrl);
             }
-            return RedirectToAction("Index", "Home");
+            if (userRole == "Administrator")
+            {
+                return RedirectToAction("Index", "Admin");
+            }
+            if (userRole == "Seller")
+            {
+                return RedirectToAction("Index", "Customer");
+            }
+
+            return RedirectToAction("Index", "Customer");
         }
 
         //sign the user out.

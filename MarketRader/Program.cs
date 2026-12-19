@@ -1,17 +1,21 @@
 using MarketRader.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
+using MarketRader.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 //register database access services.
 builder.Services.AddSingleton<SqlConnectionFactory>();
-builder.Services.AddScoped<DatabaseTestRepository>();
-builder.Services.AddSingleton<SqlConnectionFactory>();
-builder.Services.AddScoped<DatabaseTestRepository>();
 builder.Services.AddScoped<SellerProfileRepository>();
+builder.Services.AddScoped<DatabaseTestRepository>();
+
 
 // Register MVC services.
 builder.Services.AddControllersWithViews();
+
+//register authorization services
+builder.Services.AddAuthorization();
 
 //configure cookie authentication.
 builder.Services.AddAuthentication(
@@ -24,6 +28,7 @@ builder.Services.AddAuthentication(
         options.ExpireTimeSpan = TimeSpan.FromDays(7);
         options.SlidingExpiration = true;
     });
+
 
 var app = builder.Build();
 
